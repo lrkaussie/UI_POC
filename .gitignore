@@ -1,0 +1,160 @@
+# Dependencies
+node_modules/
+# Note: package-lock.json should be committed for reproducible builds
+yarn.lock
+pnpm-lock.yaml
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+
+# Playwright - Test Results & Reports
+test-results/
+playwright-report/
+playwright/.cache/
+blob-report/
+results.json
+.last-run.json
+**/results.json
+**/.last-run.json
+
+# Playwright - Authentication & State
+playwright/.auth/
+**/auth.json
+**/storage-state.json
+**/.auth/
+
+# Playwright - Downloads
+test-downloads/
+downloads/
+
+# Test Artifacts - Screenshots & Videos
+test-results/**/*.png
+test-results/**/*.webm
+test-results/**/*.mp4
+screenshots/
+videos/
+traces/
+
+# Test Files (temporary/debug files)
+test-*.png
+test-*.jpg
+test-*.jpeg
+test-*.webm
+test-*.mp4
+test-browser-visible.js
+*-debug.spec.ts
+*-temp.spec.ts
+*.spec.ts.bak
+*.spec.ts~
+
+# TypeScript Build Output
+dist/
+build/
+*.tsbuildinfo
+*.js.map
+
+# Environment Variables
+.env
+.env.local
+.env.*.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# IDE & Editor Files
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+*.sublime-project
+*.sublime-workspace
+.history/
+.ionide/
+
+# OS Files
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+desktop.ini
+*.stackdump
+$RECYCLE.BIN/
+
+# Linux
+.directory
+.Trash-*
+.nfs*
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+pnpm-debug.log*
+
+# Temporary Files
+*.tmp
+*.temp
+tmp/
+temp/
+.cache/
+
+# Tool Caches & Build Info
+.eslintcache
+.prettierache
+*.tsbuildinfo
+.tscache/
+
+# Internal documentation (not for public repo)
+GIT_SETUP.md
+WHAT_WAS_CREATED.md
+HOW_TO_SEE_BROWSER.md
+GITIGNORE_REVIEW.md
+
+# Coverage Reports (if you add testing later)
+coverage/
+.nyc_output/
+*.lcov
+
+# Optional: Playwright Browsers (uncomment to ignore browser binaries)
+# Warning: Ignoring this means CI/CD must run 'npx playwright install'
+# ~/.cache/ms-playwright/
+# %USERPROFILE%\AppData\Local\ms-playwright\
+
+# Miscellaneous
+*.bak
+*.backup
+*.orig
+*.rej
+*.diff
+*.patch
+*-old
+*-new
+
+# Debug & Profiling
+flamegraph.html
+*.cpuprofile
+*.heapsnapshot
+
