@@ -132,6 +132,7 @@ GIT_SETUP.md
 WHAT_WAS_CREATED.md
 HOW_TO_SEE_BROWSER.md
 GITIGNORE_REVIEW.md
+TEST_FIX_NOTES.md
 
 # Coverage Reports (if you add testing later)
 coverage/

@@ -27,18 +27,23 @@ test.describe('Example Test Suite', () => {
   test('search functionality', async ({ page }) => {
     await page.goto('https://playwright.dev/');
     
-    // Click on search button
-    const searchButton = page.getByRole('button', { name: 'Search' });
-    await searchButton.click();
+    // Click on search button - try multiple possible selectors
+    const searchButton = page.locator('button[class*="DocSearch"], button[aria-label*="Search"], .DocSearchButton').first();
+    await searchButton.click({ timeout: 5000 });
+    
+    // Wait for search input to be visible
+    const searchInput = page.locator('input[type="search"], input[placeholder*="Search"], .DocSearch-Input').first();
+    await expect(searchInput).toBeVisible({ timeout: 10000 });
     
     // Type in search box
-    await page.keyboard.type('test');
+    await searchInput.fill('testing');
     
-    // Wait for search results
-    await page.waitForTimeout(1000);
+    // Verify input has the text
+    await expect(searchInput).toHaveValue('testing');
     
-    // Verify search dialog is visible
-    await expect(page.locator('[role="dialog"]')).toBeVisible();
+    // Verify search results container appears
+    const searchResults = page.locator('.DocSearch-Dropdown, [class*="SearchResults"]').first();
+    await expect(searchResults).toBeVisible({ timeout: 5000 });
   });
 });
 
