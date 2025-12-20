@@ -133,6 +133,8 @@ WHAT_WAS_CREATED.md
 HOW_TO_SEE_BROWSER.md
 GITIGNORE_REVIEW.md
 TEST_FIX_NOTES.md
+GITHUB_PAGES_SETUP.md
+GITHUB_PAGES_CONFIG_STEPS.md
 
 # Coverage Reports (if you add testing later)
 coverage/

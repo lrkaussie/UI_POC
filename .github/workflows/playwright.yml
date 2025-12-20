@@ -7,6 +7,12 @@ on:
     branches: [ main, master, develop ]
   workflow_dispatch:
 
+# Add permissions for GitHub Pages deployment
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
 jobs:
   test:
     timeout-minutes: 60
@@ -59,6 +65,8 @@ jobs:
     if: always()
     needs: [test]
     runs-on: ubuntu-latest
+    permissions:
+      contents: write  # Required for peaceiris/actions-gh-pages
     
     steps:
     - name: Checkout code
@@ -90,11 +98,13 @@ jobs:
         path: playwright-report/
         retention-days: 30
 
-    - name: Deploy report to GitHub Pages (optional)
-      if: always()
-      uses: peaceiris/actions-gh-pages@v3
+    - name: Deploy report to GitHub Pages
+      if: always() && github.ref == 'refs/heads/main'  # Only deploy from main branch
+      uses: peaceiris/actions-gh-pages@v4
       with:
         github_token: ${{ secrets.GITHUB_TOKEN }}
         publish_dir: ./playwright-report
         keep_files: false
+        force_orphan: true  # Create orphan gh-pages branch
+        commit_message: 'Deploy Playwright report'
 
